@@ -68,3 +68,8 @@ def bootstrap_database(app):
         from .db_copy import copy_database_if_requested
 
         copy_database_if_requested(app)
+
+        # Optional sample listings for a fresh database (SEED_DEMO_LISTINGS_FOR).
+        from .demo_data import seed_demo_listings_if_requested
+
+        seed_demo_listings_if_requested(app)

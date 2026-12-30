@@ -87,6 +87,12 @@ Tables are created on start-up (`backend/app/bootstrap.py`): missing tables are 
 (e.g. `listings.is_sold`) are added idempotently, and default categories are seeded into an empty database.
 Seed scripts (`seed_*.py`) refuse to run in production unless `ALLOW_SEED=1`.
 
+### Sample listings on a fresh database
+
+Sign up on the site, then set `SEED_DEMO_LISTINGS_FOR=<that email>` on the API service. On the next start-up,
+if there are no listings yet, ten sample listings are created under that account (with its real contact
+details). Remove the variable afterwards.
+
 ### Moving to a new database host
 
 To copy all data to a new Postgres (e.g. Neon), set `MIGRATE_TO_DATABASE_URL` on the API service while
