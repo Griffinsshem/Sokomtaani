@@ -63,3 +63,8 @@ def bootstrap_database(app):
         db.create_all()
         _ensure_columns(app)
         _seed_categories(app)
+
+        # One-time move to a new database host (only if MIGRATE_TO_DATABASE_URL is set).
+        from .db_copy import copy_database_if_requested
+
+        copy_database_if_requested(app)

@@ -87,6 +87,14 @@ Tables are created on start-up (`backend/app/bootstrap.py`): missing tables are 
 (e.g. `listings.is_sold`) are added idempotently, and default categories are seeded into an empty database.
 Seed scripts (`seed_*.py`) refuse to run in production unless `ALLOW_SEED=1`.
 
+### Moving to a new database host
+
+To copy all data to a new Postgres (e.g. Neon), set `MIGRATE_TO_DATABASE_URL` on the API service while
+`DATABASE_URL` still points at the old database. On start-up the app creates the schema in the target and
+copies every row in one transaction (only if the target is empty), resets id sequences, verifies counts and
+logs `db_copy.done` (or `db_copy.failed`, in which case it keeps serving from the old database). Then set
+`DATABASE_URL` to the new database and remove `MIGRATE_TO_DATABASE_URL`.
+
 ## Project structure
 
 ```
